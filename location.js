@@ -33,16 +33,22 @@ const getTimeZone = (selectedLocation) => {
     switch (selectedLocation) {
         case "New York":
             timeZone = "America/New_York";
+            break;
         case "Paris":
             timeZone = "Europe/Paris";
+            break;
         case "Los Angeles":
             timeZone = "America/Los_Angeles";
+            break;
         case "London":
             timeZone = "Europe/London";
+            break;
         case "Beijing":
             timeZone = "Asia/Shanghai";
+            break;
         case "Tokyo":
             timeZone = "Asia/Tokyo";
+            break;
     }
     return [timeZone, locale]; 
 };
