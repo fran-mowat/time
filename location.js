@@ -31,8 +31,8 @@ const getDateTime = () => {
         ordinalIndicator = "th"; 
     }
 
-    const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-    const currentWeekday = weekdays[currentDate.getDay() - 1]; 
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const currentWeekday = weekdays[currentDate.getDay()]; 
 
     const weekNumber = luxon.DateTime.now().setZone(timeZone).weekNumber;
     weekStore.innerHTML = `week ${weekNumber}`;

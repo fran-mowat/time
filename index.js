@@ -24,8 +24,8 @@ const getDateTime = () => {
         ordinalIndicator = "th"; 
     }
 
-    const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-    const currentWeekday = weekdays[current.getDay() - 1]; 
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const currentWeekday = weekdays[current.getDay()]; 
 
     const weekNumber = luxon.DateTime.now().weekNumber;
 
