@@ -13,16 +13,7 @@ const getDateTime = () => {
     const currentMonth = months[current.getMonth()]; 
 
     const currentDay = current.getDate(); 
-    let ordinalIndicator; 
-    if (currentDay == 1 || currentDay == 21 || currentDay == 31){
-        ordinalIndicator = "st";
-    } else if (currentDay == 2 || currentDay == 22){
-        ordinalIndicator = "nd";
-    } else if (currentDay == 3 || currentDay == 23){
-        ordinalIndicator = "rd"; 
-    } else {
-        ordinalIndicator = "th"; 
-    }
+    let ordinalIndicator = getOrdinalSuffix(currentDay);
 
     const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const currentWeekday = weekdays[current.getDay()]; 
@@ -31,6 +22,25 @@ const getDateTime = () => {
 
     dateStore.innerHTML = `${currentWeekday} ${currentDay}<sup>${ordinalIndicator}</sup> ${currentMonth} ${currentYear},`;
     weekStore.innerHTML = `week ${weekNumber}`;
+};
+
+export const getOrdinalSuffix = (day) => {
+    const lastTwoDigits = day % 100;
+
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 13) {
+        return "th";
+    }
+
+    switch (day % 10) {
+        case 1:
+            return "st";
+        case 2:
+            return "nd";
+        case 3:
+            return "rd";
+        default:
+            return "th";
+    }
 };
 
 const dateTimeUpdate = setInterval(getDateTime, 500);
