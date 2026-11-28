@@ -43,4 +43,5 @@ export const getOrdinalSuffix = (day) => {
     }
 };
 
-const dateTimeUpdate = setInterval(getDateTime, 500);
+getDateTime();
+setInterval(getDateTime, 500);

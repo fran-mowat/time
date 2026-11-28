@@ -47,4 +47,5 @@ const getTimeZone = (selectedLocation) => {
     return [timeZone, locale]; 
 };
 
-const dateTimeUpdate = setInterval(getDateTime, 500);
+getDateTime();
+setInterval(getDateTime, 500);
