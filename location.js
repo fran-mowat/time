@@ -8,46 +8,41 @@ const weekStore = document.getElementById("week");
 const getDateTime = () => {
     const [timeZone, locale] = getTimeZone(selectedLocation);
 
-    const options = { timeZone: timeZone, hour12: false };
-    const dateTime = new Date().toLocaleString(locale, options);
+    const currentDate = luxon.DateTime.now()
+        .setZone(timeZone)
+        .setLocale(locale);
+    
+    timeStore.textContent = currentDate.toFormat("HH:mm:ss");
 
-    const [date, time] = dateTime.split(" "); 
+    const currentYear = currentDate.year;
+    const currentMonth = currentDate.monthLong;
+    const currentDay = currentDate.day;
+    const currentWeekday = currentDate.weekdayLong; 
 
-    timeStore.innerHTML = time;
+    const ordinalIndicator = getOrdinalSuffix(currentDay); 
 
-    const currentDate = new Date(date);
-    const currentYear = currentDate.getFullYear(); 
-
-    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    const currentMonth = months[currentDate.getMonth()]; 
-
-    const currentDay = currentDate.getDate(); 
-    let ordinalIndicator = getOrdinalSuffix(currentDay); 
-
-    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const currentWeekday = weekdays[currentDate.getDay()]; 
-
-    const weekNumber = luxon.DateTime.now().setZone(timeZone).weekNumber;
-    weekStore.innerHTML = `week ${weekNumber}`;
+    const weekNumber = currentDate.weekNumber;
 
     dateStore.innerHTML = `${currentWeekday} ${currentDay}<sup>${ordinalIndicator}</sup> ${currentMonth} ${currentYear},`;
+    weekStore.textContent = `week ${weekNumber}`;
 };
 
 const getTimeZone = (selectedLocation) => {
     let timeZone = ""; 
     let locale = "en-US"; 
-    if (selectedLocation === "New York"){
-        timeZone = "America/New_York";
-    } else if (selectedLocation === "Paris"){
-        timeZone = "Europe/Paris";
-    } else if (selectedLocation === "Los Angeles"){
-        timeZone = "America/Los_Angeles";
-    } else if (selectedLocation === "London"){
-        timeZone = "Europe/London";
-    } else if (selectedLocation === "Beijing"){
-        timeZone = "Asia/Shanghai";
-    } else if (selectedLocation === "Tokyo"){
-        timeZone = "Asia/Tokyo";
+    switch (selectedLocation) {
+        case "New York":
+            timeZone = "America/New_York";
+        case "Paris":
+            timeZone = "Europe/Paris";
+        case "Los Angeles":
+            timeZone = "America/Los_Angeles";
+        case "London":
+            timeZone = "Europe/London";
+        case "Beijing":
+            timeZone = "Asia/Shanghai";
+        case "Tokyo":
+            timeZone = "Asia/Tokyo";
     }
     return [timeZone, locale]; 
 };
